@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <title>Desafio 7 - Dicionário Aluno</title>
+</head>
+<body>
+ <h1>Cadastro de Aluno</h1>
+ <input id="nome" placeholder="Nome">
+ <input type="number" id="idade" placeholder="Idade">
+ <input type="text" id="nota" placeholder="Notas (separe por vírgula)">
+ <button onclick="cadastrarAluno()">Cadastrar</button>
+ <pre id="resultado"></pre>
+ 
+ <script>
+   function cadastrarAluno() {
+     const aluno = {
+       nome: document.getElementById("nome").value,
+       idade: document.getElementById("idade").value,
+       notas: document.getElementById("nota").value.split(",")
+     };
+     document.getElementById("resultado").innerText = JSON.stringify(aluno, null, 2);
+   }
+ </script>
+</body>
+</html>
